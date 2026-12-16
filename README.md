@@ -9,8 +9,8 @@ multi-agent orchestration and coordination, evaluating agent
 reliability, and cost/latency control of agent loops — closing with a
 capstone that designs and defends a complete autonomous agent system.
 
-🔗 **Repo:** <https://github.com/TechNaom/agentic-ai-for-everyone>
-🔗 **Live UI:** <https://technaom.github.io/agentic-ai-for-everyone/>
+<img src="https://raw.githubusercontent.com/TechNaom/TechNaom/main/assets/icons/link.svg" width="16" height="16" align="center" alt=""> **Repo:** <https://github.com/TechNaom/agentic-ai-for-everyone>
+<img src="https://raw.githubusercontent.com/TechNaom/TechNaom/main/assets/icons/link.svg" width="16" height="16" align="center" alt=""> **Live UI:** <https://technaom.github.io/agentic-ai-for-everyone/>
 *(GitHub Pages not yet enabled)*
 
 This course follows the same philosophy as the rest of the TechNaom
