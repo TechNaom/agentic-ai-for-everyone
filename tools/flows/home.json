@@ -1,0 +1,120 @@
+{
+ "page": "index.html",
+ "after": {
+  "way": [
+   {
+    "flow": {
+     "title": "Your way through the course",
+     "stops": [
+      {
+       "art": "robot",
+       "name": "Your first agent",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "map",
+       "name": "Plan and use tools",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "book",
+       "name": "Remember",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "lock",
+       "name": "Safe and tested",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "coin",
+       "name": "Cost and speed",
+       "col": 3,
+       "lane": 1
+      },
+      {
+       "art": "person",
+       "name": "Several agents",
+       "col": 2,
+       "lane": 1
+      },
+      {
+       "art": "trophy",
+       "name": "Real use",
+       "col": 1,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "You",
+       "say": "Chapter 1. You build an agent that thinks, acts and looks."
+      },
+      {
+       "at": 1,
+       "card": "You",
+       "say": "Chapters 2-3. It makes a plan and uses tools."
+      },
+      {
+       "at": 2,
+       "card": "You",
+       "say": "Chapters 4-5. It remembers, and it checks its own work."
+      },
+      {
+       "at": 3,
+       "card": "You",
+       "say": "Chapters 6-7. It gets walls, and you measure how reliable it is."
+      },
+      {
+       "at": 4,
+       "card": "You",
+       "say": "Chapter 8. You keep an eye on money and time."
+      },
+      {
+       "at": 5,
+       "card": "You",
+       "say": "Chapters 9-10. Several agents share one job."
+      },
+      {
+       "at": 6,
+       "card": "You",
+       "say": "Chapters 11-13. You run it, and you defend your own design."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ]
+ }
+}
