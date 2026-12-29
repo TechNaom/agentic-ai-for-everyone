@@ -1,0 +1,187 @@
+{
+ "page": "chapters/chapter-04-memory-and-state/lesson.html",
+ "after": {
+  "two-kinds": [
+   {
+    "pick": {
+     "q": "You tell a trainer today: \"My knee hurts.\" Next month they ask you to jump. What went wrong?",
+     "options": [
+      "They did not write it down",
+      "Nothing"
+     ],
+     "right": 0,
+     "yes": "Yes. An agent needs a notebook too.",
+     "no": "And your knee?"
+    }
+   }
+  ],
+  "two-processes": [
+   {
+    "flow": {
+     "title": "From today into next month",
+     "stops": [
+      {
+       "art": "person",
+       "name": "Monday",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "The agent",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "book",
+       "name": "The notebook",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "A new agent",
+       "col": 2,
+       "lane": 1
+      },
+      {
+       "art": "cup",
+       "name": "A good plan",
+       "col": 1,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "My knee hurts",
+       "say": "On Monday you say: my knee hurts."
+      },
+      {
+       "at": 1,
+       "card": "My knee hurts",
+       "say": "The agent hears it. When it is switched off, it forgets everything."
+      },
+      {
+       "at": 2,
+       "card": "Knee: be careful",
+       "say": "So it writes one line into the notebook."
+      },
+      {
+       "at": 3,
+       "card": "Knee: be careful",
+       "say": "A month later it starts new, and first of all reads the notebook."
+      },
+      {
+       "at": 4,
+       "card": "No jumping",
+       "say": "\"Today without jumping, because of your knee.\""
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "what-to-promote": [
+   {
+    "pick": {
+     "q": "What belongs in the notebook?",
+     "options": [
+      "\"Hello, how are you?\"",
+      "\"I am allergic to nuts.\""
+     ],
+     "right": 1,
+     "yes": "Yes. Only what still counts next month.",
+     "no": "Is that still important next month?"
+    }
+   }
+  ],
+  "overwrite-fix": [
+   {
+    "flow": {
+     "title": "Do not throw away the old line",
+     "stops": [
+      {
+       "art": "star",
+       "name": "Something new",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "book",
+       "name": "Read the old",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "Put together",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "book",
+       "name": "Write it back",
+       "col": 3,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Likes mornings",
+       "say": "There is something new: this person likes to train in the morning."
+      },
+      {
+       "at": 1,
+       "card": "Knee: be careful",
+       "say": "Do not write yet! First read what is there."
+      },
+      {
+       "at": 2,
+       "card": "Knee + mornings",
+       "say": "Put both together."
+      },
+      {
+       "at": 3,
+       "card": "Knee + mornings",
+       "say": "And write it back. Whoever writes at once loses the knee."
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

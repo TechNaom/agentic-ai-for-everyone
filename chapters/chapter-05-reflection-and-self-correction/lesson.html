@@ -62,6 +62,9 @@
 
   <section id="what-is-reflection" class="subtopic">
     <h2>1. What reflection actually is, defined against Chapters 1-4</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "You wrote an important letter. What do you do before you send it?", "options": ["Send it at once", "Read it once more"], "right": 1, "yes": "Yes. An agent can learn that too.", "no": "And if a number is wrong?"}</script></div>
+<!-- /moving pictures -->
     <p>Every agent this course has built so far ends the same way: the model produces something, and that something is returned. Chapter 1's <code>run_agent()</code> loop keeps going until the model stops calling tools, then returns its last message. Chapter 3 adds retry-on-failure for a <em>tool call</em> that errors. Chapter 4 adds memory so a later session can pick up where an earlier one left off. None of that checks whether the model's own final answer is actually right.</p>
     <div class="what-is">
       <span class="label">What is... reflection?</span>
@@ -163,6 +166,9 @@ However, you're welcome to consider renting one of our standard bikes for $8 per
 
   <section id="grounded-verifier" class="subtopic">
     <h2>4. A minimal, grounded reflection step</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "First check, then send", "stops": [{"art": "robot", "name": "It writes", "col": 0, "lane": 0}, {"art": "page", "name": "A draft", "col": 1, "lane": 0}, {"art": "gear", "name": "Count again", "col": 2, "lane": 0}, {"art": "yes", "name": "Send", "col": 3, "lane": 0}, {"art": "no", "name": "Repair", "col": 2, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [2, 4], [4, 1]], "steps": [{"at": 0, "card": "The bill", "say": "The agent writes a bill for a bicycle."}, {"at": 1, "card": "40 + 25 = 75", "say": "The draft says: 40 and 25 makes 75."}, {"at": 2, "card": "40 + 25 = 75", "say": "A small program counts it itself. 65!"}, {"at": 4, "card": "It must be 65", "say": "So back, and with the reason."}, {"at": 1, "card": "40 + 25 = 65", "say": "The new draft."}, {"at": 2, "card": "40 + 25 = 65", "say": "Count again. Now it is right."}, {"at": 3, "card": "40 + 25 = 65", "say": "And only now it goes to the customer."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>The fix isn't a better prompt — it's a second, separate function that re-derives the correct facts independently of whatever the draft says, then compares:</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">bikebot_core.py</span></div>
@@ -252,6 +258,9 @@ AFTER:  Corrected: $40 total for 5 hour(s) on a standard bike.</code></pre>
 
   <section id="nothing-wrong" class="subtopic">
     <h2>6. When reflection finds nothing wrong</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The check finds no mistake. What now?", "options": ["Change something anyway", "Leave it as it is"], "right": 1, "yes": "Yes. A good text can also become worse.", "no": "Why change what is right?"}</script></div>
+<!-- /moving pictures -->
     <p>Reflection that revises everything, all the time, isn't reflection — it's a second draft that happens to overwrite a correct first one. A real, live BikeBot call on a clean question with no policy complication, run this session:</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">draft_call2.py</span></div>
@@ -361,6 +370,9 @@ gather-more-evidence correction</code></pre>
 
   <section id="retry-not-reflection" class="subtopic">
     <h2>9. A real anti-pattern: retry is not reflection</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The answer is wrong. You ask the same question again, word for word. Is that checking?", "options": ["Yes", "No, it is only rolling the dice again"], "right": 1, "yes": "Yes. You have to say what was wrong.", "no": "What does the AI know now that it did not know before?"}</script></div>
+<!-- /moving pictures -->
     <p>A common mistake, easy to fall into because it looks like reflection from the outside: when a draft is wrong, just re-ask the model the exact same question again and hope a different, better answer comes back by chance. No independent check runs against anything:</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">retry_not_reflection.py</span></div>
@@ -690,6 +702,18 @@ no known risk pattern matched</code></pre>
   </section>
 
   <p>Ready to check what stuck? Head to the interactive quiz next &mdash; every blank has a Check button, so you'll know instantly if you've got it.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2303.11366">Reflexion: Language Agents with Verbal Reinforcement Learning</a> <span>Shinn and others, 2023</span><br>Learning from a mistake with words.</li>
+    <li><a href="https://arxiv.org/abs/2303.17651">Self-Refine: Iterative Refinement with Self-Feedback</a> <span>Madaan and others, 2023</span><br>Write, criticise, improve.</li>
+    <li><a href="https://arxiv.org/abs/2310.01798">Large Language Models Cannot Self-Correct Reasoning Yet</a> <span>Huang and others, 2023</span><br>Why a check needs something real to compare with.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

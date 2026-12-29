@@ -180,6 +180,9 @@ print(m)</code></pre>
 
   <section id="message-bus" class="subtopic">
     <h2>4. A shared message bus -- not a supervisor mediating every message</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Two who talk without a leader", "stops": [{"art": "robot", "name": "The dock", "col": 0, "lane": 0}, {"art": "mail", "name": "The board", "col": 1, "lane": 0}, {"art": "robot", "name": "The yard", "col": 2, "lane": 0}, {"art": "yes", "name": "One does it", "col": 1, "lane": 1}], "links": [[0, 1], [1, 2], [2, 1], [1, 3]], "steps": [{"at": 0, "card": "I take box 7", "say": "The agent at the dock wants to take box 7."}, {"at": 1, "card": "I take box 7", "say": "It does not just begin. It writes it on the board for all."}, {"at": 2, "card": "I take box 7", "say": "The agent in the yard reads it."}, {"at": 1, "card": "Good, I take box 8", "say": "And answers: good, then I take box 8."}, {"at": 3, "card": "7 and 8", "say": "Each box has exactly one who does it."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>Chapter 9's blackboard (Section 9) was shared STATE both workers read and wrote. A <strong>message bus</strong> is a related but distinct primitive: a shared inbox per agent, where any agent can deposit a message for any other agent to pick up later -- no third agent routes it.</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">message_bus.py</span></div>
@@ -350,6 +353,9 @@ print(parse_message_safely(renamed_field))</code></pre>
 
   <section id="duplicated-work" class="subtopic">
     <h2>8. Failure mode 2: duplicated work -- the SAME two live calls, read together</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Two people think: \"I'll buy the milk.\" Nobody says it. What is in the fridge in the evening?", "options": ["Milk twice", "No milk"], "right": 0, "yes": "Yes. Agents do the same if they do not talk.", "no": "Both went to the shop!"}</script></div>
+<!-- /moving pictures -->
     <p>Re-read Sections 5 and 6 together, exactly as they were captured, in the order this session ran them:</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">both_claims_side_by_side.py</span></div>
@@ -376,6 +382,9 @@ SAME shipment_id claimed by BOTH, independently: True</code></pre>
 
   <section id="claim-fix" class="subtopic">
     <h2>9. The fix: a shared claim-check through the bus, with a lock</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Only one can take the key", "stops": [{"art": "robot", "name": "Agent A", "col": 0, "lane": 0}, {"art": "robot", "name": "Agent B", "col": 0, "lane": 1}, {"art": "lock", "name": "One key", "col": 1, "lane": 0}, {"art": "box", "name": "Box 7", "col": 2, "lane": 0}, {"art": "no", "name": "Taken", "col": 1, "lane": 1}], "links": [[0, 2], [2, 3], [1, 4], [4, 1]], "steps": [{"at": 0, "card": "Box 7, please", "say": "Both want box 7, in the same second."}, {"at": null, "card": "", "say": "But there is only one key.", "lit": [2]}, {"at": 2, "card": "Box 7, please", "say": "A is a tiny bit earlier and gets it."}, {"at": null, "card": "", "say": "B sees: taken. So it looks for another box.", "lit": [1, 4]}, {"at": 3, "card": "A has box 7", "say": "Nobody has to argue."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>The naive version, reproducing Section 8's exact shape deterministically:</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">naive_claim.py</span></div>
@@ -533,6 +542,9 @@ print("dockscout:", msg1.tool_calls[0].function.arguments if msg1.tool_calls els
 
   <section id="deadlock-construct" class="subtopic">
     <h2>13. Constructing deadlock deterministically, and detecting it with a timeout</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Two people at a door. Both say: \"After you!\" What happens?", "options": ["Both wait forever", "Both go"], "right": 0, "yes": "Yes. You need a rule: for example, the one with the smaller number goes first.", "no": "Each one waits for the other one."}</script></div>
+<!-- /moving pictures -->
     <p>A deadlock is a STRUCTURAL property (two agents each conditioned on the other's prior message, with neither one ever sending first), not a one-off model quirk -- it's demonstrated reliably by code that enforces the condition directly:</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">construct_deadlock.py</span></div>
@@ -796,6 +808,17 @@ no known gap matched</code></pre>
   </section>
 
   <p>Ready to check what stuck? Head to the interactive quiz next &mdash; every blank has a Check button, so you'll know instantly if you've got it.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2303.17760">CAMEL: agents that talk to each other</a> <span>Li and others, 2023</span><br>Two agents who solve a task by talking.</li>
+    <li><a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a> <span>Cemri and others, 2025</span><br>The typical misunderstandings, sorted.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

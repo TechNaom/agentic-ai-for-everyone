@@ -69,6 +69,9 @@
 
   <section id="handoff" class="subtopic">
     <h2>1. Hand-off from Chapters 1-11: from building mechanisms to choosing among them</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "You want to hang up a picture. Do you call ten workers?", "options": ["Yes, to be safe", "No, one hammer is enough"], "right": 1, "yes": "Yes. Do not build bigger than the problem.", "no": "Where should they all stand?"}</script></div>
+<!-- /moving pictures -->
     <p>Chapters 1-11 each answered "how do I build X." This chapter answers "given a problem, should I build X at all, and if so, how much of it." Nothing from any prior chapter is redefined below -- every mechanism is referenced by name, by the function or concept that already exists for it.</p>
     <div class="what-is">
       <span class="label">What is... an architecture DECISION, as distinct from a mechanism?</span>
@@ -120,6 +123,9 @@ Ch11: operating -- idempotency, layered timeouts, structured logging, run summar
 
   <section id="framework" class="subtopic">
     <h2>3. The decision framework: four questions, in order</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Four questions before you build", "stops": [{"art": "question", "name": "The problem", "col": 0, "lane": 0}, {"art": "person", "name": "One or many?", "col": 1, "lane": 0}, {"art": "gear", "name": "Which parts?", "col": 2, "lane": 0}, {"art": "coin", "name": "How good, how much?", "col": 3, "lane": 0}, {"art": "no", "name": "What do we lose?", "col": 3, "lane": 1}, {"art": "page", "name": "The decision", "col": 2, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]], "steps": [{"at": 0, "card": "The power is out", "say": "A city wants an agent for power cuts."}, {"at": 1, "card": "The power is out", "say": "Question 1. Is one agent enough? Here: yes."}, {"at": 2, "card": "One agent", "say": "Question 2. Which parts does it need? A person who says yes, for example."}, {"at": 3, "card": "One agent + 3 parts", "say": "Question 3. How often must it be right, and what may it cost?"}, {"at": 4, "card": "95 of 100", "say": "Question 4. What do we give up with this?"}, {"at": 5, "card": "All of it, on a page", "say": "And all that on one page, so others can check it."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>Every architecture decision in this chapter answers four questions, always in this order, because each later question depends on the answer to the one before it:</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">decision_framework.py</span></div>
@@ -343,6 +349,9 @@ skip reflection (Ch5) entirely, since it tested as not load-bearing -> N/A -- th
 
   <section id="smell-check" class="subtopic">
     <h2>10. The architecture-smell checklist: catching over- and under-engineering</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "An agent only answers one kind of question. Your friend plans five agents for it. What do you say?", "options": ["Too much", "Great"], "right": 0, "yes": "Yes. More parts means more that can break.", "no": "Who does what?"}</script></div>
+<!-- /moving pictures -->
     <p>Two mistakes recur in every architecture review: choosing MORE mechanism than a problem needs (over-engineering -- cost and complexity with no corresponding benefit) and choosing LESS than it needs (under-engineering -- a real failure mode with no mechanism guarding it). A smell check catches both from the SAME selected-mechanisms dict, automatically.</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">architecture_smell_check.py</span></div>
@@ -492,6 +501,9 @@ high (irreversible AND runs unattended, e.g. Harrowgate): min_success=0.95, max_
 
   <section id="under-engineered" class="subtopic">
     <h2>15. The smell check catching under-engineering: an unattended case with no operating layer</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "An agent works alone at night, and nobody writes anything down. What is missing?", "options": ["Nothing", "A diary and a stop button"], "right": 1, "yes": "Yes. Too little is as bad as too much.", "no": "And if something goes wrong at three in the morning?"}</script></div>
+<!-- /moving pictures -->
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">under_engineered_demo.py</span></div>
       <pre><code>unattended_problem = dict(harrowgate_problem)
@@ -817,6 +829,22 @@ print(sel["guardrails (Ch6)"])</code></pre>
       <li>This chapter deliberately ran no live model call -- the skill being exercised is the reader's judgment against written problem facts, not a model's own behavior.</li>
     </ul>
   </section>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://www.anthropic.com/engineering/building-effective-agents">Building Effective AI Agents</a> <span>Anthropic</span><br>Begin with the simplest thing that works.</li>
+    <li><a href="https://adr.github.io/">Architectural Decision Records</a> <span>ADR organisation on GitHub</span><br>How to write down a decision, with its reason.</li>
+  </ul>
+</section>
+<!-- /sources -->
+
+  <div class="chapter-nav">
+    <a href="../../index.html">&larr; All Chapters</a>
+    <a href="quiz.html">Take the Quiz &rarr;</a>
+  </div>
 
 </main>
 <script src="../../assets/iso.js"></script>

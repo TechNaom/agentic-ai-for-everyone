@@ -1,0 +1,230 @@
+{
+ "page": "chapters/chapter-11-operating-agents-in-production/lesson.html",
+ "after": {
+  "idempotency-live": [
+   {
+    "pick": {
+     "q": "The lift does not come. You press the button five times. Do five lifts come?",
+     "options": [
+      "Yes",
+      "No, one"
+     ],
+     "right": 1,
+     "yes": "Yes. A good agent is built like that button.",
+     "no": "Luckily not!"
+    }
+   }
+  ],
+  "idempotency": [
+   {
+    "flow": {
+     "title": "Do it exactly once",
+     "stops": [
+      {
+       "art": "mail",
+       "name": "An order",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "star",
+       "name": "Its number",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "question",
+       "name": "Already done?",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "Do it",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "yes",
+       "name": "Show the old result",
+       "col": 2,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       0
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Send box 7",
+       "say": "The order: send box 7."
+      },
+      {
+       "at": 1,
+       "card": "No. 7-send",
+       "say": "It gets a number made from what it wants to do."
+      },
+      {
+       "at": 2,
+       "card": "No. 7-send",
+       "say": "Was this number done before? No."
+      },
+      {
+       "at": 3,
+       "card": "No. 7-send",
+       "say": "So do it, and write down the number."
+      },
+      {
+       "at": 4,
+       "card": "Box 7 is sent",
+       "say": "The answer goes back. But it gets lost on the way!"
+      },
+      {
+       "at": 0,
+       "card": "Send box 7",
+       "say": "So the same order comes once more."
+      },
+      {
+       "at": 1,
+       "card": "No. 7-send",
+       "say": "The same number."
+      },
+      {
+       "at": 2,
+       "card": "No. 7-send",
+       "say": "Already done? Yes!"
+      },
+      {
+       "at": 4,
+       "card": "Box 7 is sent",
+       "say": "So only the old answer. The box does not go out twice."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "logging": [
+   {
+    "flow": {
+     "title": "One number through the whole night",
+     "stops": [
+      {
+       "art": "star",
+       "name": "Run no. 42",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "Agent A",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "Agent B",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "book",
+       "name": "The diary",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "person",
+       "name": "You, in the morning",
+       "col": 4,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "No. 42",
+       "say": "At night a run begins. It gets the number 42."
+      },
+      {
+       "at": 1,
+       "card": "No. 42",
+       "say": "Whatever A does, 42 stands beside it."
+      },
+      {
+       "at": 2,
+       "card": "No. 42",
+       "say": "With B as well."
+      },
+      {
+       "at": 3,
+       "card": "42: B was too slow",
+       "say": "Everything goes into the diary, line by line."
+      },
+      {
+       "at": 4,
+       "card": "42: B was too slow",
+       "say": "In the morning you search for 42, and you see the whole story."
+      }
+     ]
+    }
+   }
+  ],
+  "run-summary": [
+   {
+    "pick": {
+     "q": "The program counts in its head how often it tried. Then the power goes out. What is left of the number?",
+     "options": [
+      "Nothing",
+      "The number"
+     ],
+     "right": 0,
+     "yes": "Yes. So write it in the diary, and count there.",
+     "no": "Where was the number?"
+    }
+   }
+  ]
+ }
+}

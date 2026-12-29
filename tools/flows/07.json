@@ -1,0 +1,131 @@
+{
+ "page": "chapters/chapter-07-evaluating-agent-reliability/lesson.html",
+ "after": {
+  "naive-baseline": [
+   {
+    "pick": {
+     "q": "The agent answered. Is that already a success?",
+     "options": [
+      "Yes",
+      "Only if it is right"
+     ],
+     "right": 1,
+     "yes": "Yes. An answer is quickly given.",
+     "no": "Even if the answer is wrong?"
+    }
+   }
+  ],
+  "harness-run": [
+   {
+    "flow": {
+     "title": "One time is no time",
+     "stops": [
+      {
+       "art": "page",
+       "name": "5 tasks",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "Each one 20 times",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "star",
+       "name": "Goal reached?",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "map",
+       "name": "The right way?",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "chip",
+       "name": "The report",
+       "col": 4,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "5 tasks",
+       "say": "Take five tasks, and write down before what is right."
+      },
+      {
+       "at": 1,
+       "card": "100 runs",
+       "say": "Let the agent do each one twenty times. It is not the same every time!"
+      },
+      {
+       "at": 2,
+       "card": "100 runs",
+       "say": "How often did it reach the goal?"
+      },
+      {
+       "at": 3,
+       "card": "100 runs",
+       "say": "And did it go the right way, or was it only lucky?"
+      },
+      {
+       "at": 4,
+       "card": "The numbers",
+       "say": "Now you have numbers and not only a feeling."
+      }
+     ]
+    }
+   }
+  ],
+  "gap": [
+   {
+    "pick": {
+     "q": "A pupil writes the right result, but the way there is wrong. What do you say?",
+     "options": [
+      "All good",
+      "Lucky this time"
+     ],
+     "right": 1,
+     "yes": "Yes. That is why we look at the goal and at the way.",
+     "no": "Will it work the next time too?"
+    }
+   }
+  ],
+  "cost": [
+   {
+    "pick": {
+     "q": "10 runs cost 10 rupees. Only 5 were good. What does one good one cost?",
+     "options": [
+      "1 rupee",
+      "2 rupees"
+     ],
+     "right": 1,
+     "yes": "Yes. You pay for the bad ones too.",
+     "no": "Who pays for the five bad ones?"
+    }
+   }
+  ]
+ }
+}

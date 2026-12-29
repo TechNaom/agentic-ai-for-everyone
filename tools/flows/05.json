@@ -1,0 +1,146 @@
+{
+ "page": "chapters/chapter-05-reflection-and-self-correction/lesson.html",
+ "after": {
+  "what-is-reflection": [
+   {
+    "pick": {
+     "q": "You wrote an important letter. What do you do before you send it?",
+     "options": [
+      "Send it at once",
+      "Read it once more"
+     ],
+     "right": 1,
+     "yes": "Yes. An agent can learn that too.",
+     "no": "And if a number is wrong?"
+    }
+   }
+  ],
+  "grounded-verifier": [
+   {
+    "flow": {
+     "title": "First check, then send",
+     "stops": [
+      {
+       "art": "robot",
+       "name": "It writes",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "page",
+       "name": "A draft",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "Count again",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "yes",
+       "name": "Send",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "no",
+       "name": "Repair",
+       "col": 2,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       4,
+       1
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "The bill",
+       "say": "The agent writes a bill for a bicycle."
+      },
+      {
+       "at": 1,
+       "card": "40 + 25 = 75",
+       "say": "The draft says: 40 and 25 makes 75."
+      },
+      {
+       "at": 2,
+       "card": "40 + 25 = 75",
+       "say": "A small program counts it itself. 65!"
+      },
+      {
+       "at": 4,
+       "card": "It must be 65",
+       "say": "So back, and with the reason."
+      },
+      {
+       "at": 1,
+       "card": "40 + 25 = 65",
+       "say": "The new draft."
+      },
+      {
+       "at": 2,
+       "card": "40 + 25 = 65",
+       "say": "Count again. Now it is right."
+      },
+      {
+       "at": 3,
+       "card": "40 + 25 = 65",
+       "say": "And only now it goes to the customer."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "retry-not-reflection": [
+   {
+    "pick": {
+     "q": "The answer is wrong. You ask the same question again, word for word. Is that checking?",
+     "options": [
+      "Yes",
+      "No, it is only rolling the dice again"
+     ],
+     "right": 1,
+     "yes": "Yes. You have to say what was wrong.",
+     "no": "What does the AI know now that it did not know before?"
+    }
+   }
+  ],
+  "nothing-wrong": [
+   {
+    "pick": {
+     "q": "The check finds no mistake. What now?",
+     "options": [
+      "Change something anyway",
+      "Leave it as it is"
+     ],
+     "right": 1,
+     "yes": "Yes. A good text can also become worse.",
+     "no": "Why change what is right?"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "page": "chapters/chapter-09-multi-agent-orchestration-patterns/lesson.html",
+ "after": {
+  "dispatch-tools": [
+   {
+    "flow": {
+     "title": "One leader, three helpers",
+     "stops": [
+      {
+       "art": "person",
+       "name": "A trip, please",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "star",
+       "name": "The leader",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "cloud",
+       "name": "Flight",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "house",
+       "name": "Hotel",
+       "col": 2,
+       "lane": 1
+      },
+      {
+       "art": "mountain",
+       "name": "A tour",
+       "col": 2,
+       "lane": 2
+      },
+      {
+       "art": "page",
+       "name": "The plan",
+       "col": 3,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       4,
+       5
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "3 days in Goa",
+       "say": "Somebody wants three days in Goa."
+      },
+      {
+       "at": 1,
+       "card": "3 days in Goa",
+       "say": "The leader books nothing itself. It cuts the job in parts."
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "One helper for the flight, one for the hotel, one for the tour.",
+       "lit": [
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "All three work at the same time, because none needs the others.",
+       "lit": [
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "at": 3,
+       "card": "A hotel",
+       "say": "Here is one of them: the hotel."
+      },
+      {
+       "at": 5,
+       "card": "Flight + hotel + tour",
+       "say": "The leader puts the three together. One plan."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "isolation": [
+   {
+    "pick": {
+     "q": "One of three helpers fails. What does the leader do?",
+     "options": [
+      "Stops everything",
+      "Keeps the other two, and says what is missing"
+     ],
+     "right": 1,
+     "yes": "Yes. Two thirds of a plan are better than nothing.",
+     "no": "The other two did good work!"
+    }
+   }
+  ],
+  "verification": [
+   {
+    "pick": {
+     "q": "A helper says very surely: \"Hotel booked for May.\" You wanted June. Who notices?",
+     "options": [
+      "The helper",
+      "Only somebody who checks"
+     ],
+     "right": 1,
+     "yes": "Yes. The leader has to compare it with the wish.",
+     "no": "It is quite sure of itself."
+    }
+   }
+  ],
+  "redundant": [
+   {
+    "pick": {
+     "q": "You are not sure if your order went out. What do you do before you order again?",
+     "options": [
+      "Look if it arrived",
+      "Order again"
+     ],
+     "right": 0,
+     "yes": "Yes. Otherwise there are two.",
+     "no": "And if the first one did arrive?"
+    }
+   }
+  ]
+ }
+}

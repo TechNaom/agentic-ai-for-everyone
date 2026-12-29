@@ -353,6 +353,9 @@ SMELL CHECK
 
   <section id="from-adr-to-code" class="subtopic">
     <h2>13. From ADR to code: the reference-implementation plan</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "A builder shows you a beautiful drawing of a bridge. Do you drive over it?", "options": ["Yes", "First I want to see it hold"], "right": 1, "yes": "Yes. That is why every part is tried out here.", "no": "On paper?"}</script></div>
+<!-- /moving pictures -->
     <p>An L4 capstone that stops at the ADR has designed a system, not defended one. "Defending" a design means proving, with real executed code, that each load-bearing mechanism actually does what the ADR claims it does.</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">implementation_plan.py</span></div>
@@ -424,6 +427,9 @@ print(f"get_preference('B-100') from a separate session -> {session_2.get_prefer
 
   <section id="peer-impl" class="subtopic">
     <h2>15. Implementing peer coordination (Ch10): a claim-check that prevents overselling</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Only one vase is left. Two buyers click at the same moment. What must not happen?", "options": ["Both get a yes", "One gets a no"], "right": 0, "yes": "Yes. First take the key, then sell.", "no": "That one is sad, but it is honest."}</script></div>
+<!-- /moving pictures -->
     <p>This is the mechanism no prior chapter's worked example combined with memory, reflection, and guardrails all at once -- Thornwick's own central proof.</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">inventory_ledger.py</span></div>
@@ -571,6 +577,9 @@ chargeback_dispute -> Fraud & Dispute Review</code></pre>
 
   <section id="instrumenting" class="subtopic">
     <h2>20. Instrumenting the design: Chapter 7 and 8's own vocabulary, proving the budget is met</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "The market, all in one picture", "stops": [{"art": "person", "name": "A buyer", "col": 0, "lane": 0}, {"art": "star", "name": "Who is right for it?", "col": 1, "lane": 0}, {"art": "robot", "name": "Helps to buy", "col": 2, "lane": 0}, {"art": "robot", "name": "Sends the goods", "col": 2, "lane": 1}, {"art": "robot", "name": "Solves trouble", "col": 2, "lane": 2}, {"art": "lock", "name": "The gate", "col": 3, "lane": 0}, {"art": "book", "name": "The diary", "col": 4, "lane": 0}], "links": [[0, 1], [1, 2], [1, 3], [1, 4], [2, 5], [3, 5], [4, 5], [5, 6]], "steps": [{"at": 0, "card": "Money back, please", "say": "A buyer wants the money back."}, {"at": 1, "card": "Money back, please", "say": "First: who is the right one for this?"}, {"at": null, "card": "", "say": "Three agents, because these are three quite different jobs.", "lit": [2, 3, 4]}, {"at": 4, "card": "Money back, please", "say": "This is a case for the one who solves trouble."}, {"at": 5, "card": "Give back 800", "say": "It wants to give back 800. A person has to say yes."}, {"at": 6, "card": "Yes, 800, 10:14", "say": "And the diary keeps what happened."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>A deterministic harness across Thornwick's three task types (one per component), in the same spirit as Chapter 7's <code>run_harness</code>/<code>pass_at_k</code> and Chapter 8's <code>is_within_budget</code>/<code>cost_per_success</code> -- reused in LOGIC, the same convention Chapter 12's own Driftlight harness used.</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">run_thornwick_harness.py</span></div>
@@ -591,6 +600,9 @@ cost_per_success: {'buyer_order_with_preference': 0.030376, 'maker_fulfillment_c
 
   <section id="self-check" class="subtopic">
     <h2>21. The full self-check: fourteen claims, all proven</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "You say: \"My agent never sends money twice.\" What does a good examiner answer?", "options": ["\"Show me.\"", "\"Very nice.\""], "right": 0, "yes": "Yes. And you start the test.", "no": "Would you give your money to it, only because of that sentence?"}</script></div>
+<!-- /moving pictures -->
     <p><code>project/solution.py</code> assembles every section above into one script and runs a fourteen-point self-check -- every claim this capstone makes, checked by code, not asserted in prose.</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">run_self_check.sh</span></div>
@@ -719,6 +731,23 @@ print(len(flags))</code></pre>
       This is the final chapter of <strong>Agentic AI for Everyone</strong>. Thirteen chapters across six modules took the agent loop from a single perceive-reason-act-observe cycle (Chapter 1) through planning, tools, memory, reflection, guardrails, reliability measurement, cost control, multi-agent orchestration and communication, production operating, and finally the decision layer for choosing among all of it (Chapters 2-12) -- to this chapter, where every one of those mechanisms had to compose correctly on one genuinely multi-component system, designed AND defended with real, executed proof. There is no Chapter 14. If you've built and run every project in this course's own ladder -- L1 through this L4 capstone -- you've done, end to end, what an architect is actually asked to do: take a new problem, decide what it needs, build it, and prove the result meets the bar you set for it.
     </div>
   </section>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a> <span>Cemri and others, 2025</span><br>A list to test your own design against.</li>
+    <li><a href="https://arxiv.org/abs/2406.12045">τ-bench: Tool-Agent-User Interaction in Real-World Domains</a> <span>Yao and others, 2024</span><br>How to show that it works again and again.</li>
+    <li><a href="https://adr.github.io/">Architectural Decision Records</a> <span>ADR organisation on GitHub</span><br>The form for your decision.</li>
+  </ul>
+</section>
+<!-- /sources -->
+
+  <div class="chapter-nav">
+    <a href="../../index.html">&larr; All Chapters</a>
+    <a href="quiz.html">Take the Quiz &rarr;</a>
+  </div>
 
 </main>
 <script src="../../assets/iso.js"></script>

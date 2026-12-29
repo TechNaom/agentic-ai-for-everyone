@@ -1,0 +1,147 @@
+{
+ "page": "chapters/chapter-12-designing-agent-architectures/lesson.html",
+ "after": {
+  "handoff": [
+   {
+    "pick": {
+     "q": "You want to hang up a picture. Do you call ten workers?",
+     "options": [
+      "Yes, to be safe",
+      "No, one hammer is enough"
+     ],
+     "right": 1,
+     "yes": "Yes. Do not build bigger than the problem.",
+     "no": "Where should they all stand?"
+    }
+   }
+  ],
+  "framework": [
+   {
+    "flow": {
+     "title": "Four questions before you build",
+     "stops": [
+      {
+       "art": "question",
+       "name": "The problem",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "person",
+       "name": "One or many?",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "Which parts?",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "coin",
+       "name": "How good, how much?",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "no",
+       "name": "What do we lose?",
+       "col": 3,
+       "lane": 1
+      },
+      {
+       "art": "page",
+       "name": "The decision",
+       "col": 2,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       5
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "The power is out",
+       "say": "A city wants an agent for power cuts."
+      },
+      {
+       "at": 1,
+       "card": "The power is out",
+       "say": "Question 1. Is one agent enough? Here: yes."
+      },
+      {
+       "at": 2,
+       "card": "One agent",
+       "say": "Question 2. Which parts does it need? A person who says yes, for example."
+      },
+      {
+       "at": 3,
+       "card": "One agent + 3 parts",
+       "say": "Question 3. How often must it be right, and what may it cost?"
+      },
+      {
+       "at": 4,
+       "card": "95 of 100",
+       "say": "Question 4. What do we give up with this?"
+      },
+      {
+       "at": 5,
+       "card": "All of it, on a page",
+       "say": "And all that on one page, so others can check it."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "smell-check": [
+   {
+    "pick": {
+     "q": "An agent only answers one kind of question. Your friend plans five agents for it. What do you say?",
+     "options": [
+      "Too much",
+      "Great"
+     ],
+     "right": 0,
+     "yes": "Yes. More parts means more that can break.",
+     "no": "Who does what?"
+    }
+   }
+  ],
+  "under-engineered": [
+   {
+    "pick": {
+     "q": "An agent works alone at night, and nobody writes anything down. What is missing?",
+     "options": [
+      "Nothing",
+      "A diary and a stop button"
+     ],
+     "right": 1,
+     "yes": "Yes. Too little is as bad as too much.",
+     "no": "And if something goes wrong at three in the morning?"
+    }
+   }
+  ]
+ }
+}

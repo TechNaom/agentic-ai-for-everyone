@@ -147,6 +147,9 @@ which_agent_caused_miscommunication: walks a (sender, type, interpreted_ok) exch
 
   <section id="idempotency-live" class="subtopic">
     <h2>4. A live call, read twice -- the real argument drift that motivates idempotency keys</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The lift does not come. You press the button five times. Do five lifts come?", "options": ["Yes", "No, one"], "right": 1, "yes": "Yes. A good agent is built like that button.", "no": "Luckily not!"}</script></div>
+<!-- /moving pictures -->
     <p>This session ran the SAME request against DockScout's own live model twice in a row, simulating what a caller does when a first attempt's response is lost and it retries: "confirm shipment S-104 is claimed by you (DockScout)." Both calls succeeded. Both called the right tool. But look closely at the real, captured arguments:</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">live_retry.py</span></div>
@@ -184,6 +187,9 @@ attempt-2  (3.02s)   {"agent":"DockScout","shipment_id":"S-104"}</code></pre>
 
   <section id="idempotency" class="subtopic">
     <h2>5. Idempotency keys: committing a side effect exactly once</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Do it exactly once", "stops": [{"art": "mail", "name": "An order", "col": 0, "lane": 0}, {"art": "star", "name": "Its number", "col": 1, "lane": 0}, {"art": "question", "name": "Already done?", "col": 2, "lane": 0}, {"art": "gear", "name": "Do it", "col": 3, "lane": 0}, {"art": "yes", "name": "Show the old result", "col": 2, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [2, 4], [3, 4], [4, 0]], "steps": [{"at": 0, "card": "Send box 7", "say": "The order: send box 7."}, {"at": 1, "card": "No. 7-send", "say": "It gets a number made from what it wants to do."}, {"at": 2, "card": "No. 7-send", "say": "Was this number done before? No."}, {"at": 3, "card": "No. 7-send", "say": "So do it, and write down the number."}, {"at": 4, "card": "Box 7 is sent", "say": "The answer goes back. But it gets lost on the way!"}, {"at": 0, "card": "Send box 7", "say": "So the same order comes once more."}, {"at": 1, "card": "No. 7-send", "say": "The same number."}, {"at": 2, "card": "No. 7-send", "say": "Already done? Yes!"}, {"at": 4, "card": "Box 7 is sent", "say": "So only the old answer. The box does not go out twice."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>The fix is to key on the fields that actually DEFINE the side effect -- agent, shipment, and action -- not on the full argument payload a model happens to produce. A commit store keyed this way runs the real effect once, and any later call with the same key gets the FIRST result replayed, never a second commit.</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">idempotency.py</span></div>
@@ -387,6 +393,9 @@ Layer 3 catches: the whole exchange never converging (Ch10's deadlock).</code></
 
   <section id="logging" class="subtopic">
     <h2>9. Structured logging: one JSON line per event, one correlation id per run</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "One number through the whole night", "stops": [{"art": "star", "name": "Run no. 42", "col": 0, "lane": 0}, {"art": "robot", "name": "Agent A", "col": 1, "lane": 0}, {"art": "robot", "name": "Agent B", "col": 2, "lane": 0}, {"art": "book", "name": "The diary", "col": 3, "lane": 0}, {"art": "person", "name": "You, in the morning", "col": 4, "lane": 0}], "links": [[0, 1], [1, 2], [2, 3], [3, 4]], "steps": [{"at": 0, "card": "No. 42", "say": "At night a run begins. It gets the number 42."}, {"at": 1, "card": "No. 42", "say": "Whatever A does, 42 stands beside it."}, {"at": 2, "card": "No. 42", "say": "With B as well."}, {"at": 3, "card": "42: B was too slow", "say": "Everything goes into the diary, line by line."}, {"at": 4, "card": "42: B was too slow", "say": "In the morning you search for 42, and you see the whole story."}]}</script></figure>
+<!-- /moving pictures -->
     <p>Every message, dispatch, retry, timeout, and commit this chapter produces is written as one JSON line, all sharing a <code>correlation_id</code> unique to that run. This is what makes a run attributable AFTER it finishes, from the log alone, with no live process to interrogate.</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">structured_log.py</span></div>
@@ -467,6 +476,9 @@ which_agent_responsible (Ch9, unchanged): yardscout</code></pre>
 
   <section id="run-summary" class="subtopic">
     <h2>11. Operating-state reporting: a run summary that survives a crash</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The program counts in its head how often it tried. Then the power goes out. What is left of the number?", "options": ["Nothing", "The number"], "right": 0, "yes": "Yes. So write it in the diary, and count there.", "no": "Where was the number?"}</script></div>
+<!-- /moving pictures -->
     <p>An in-process counter (<code>retries_used += 1</code> in a running Python variable) is gone the instant the process crashes. A summary computed by RE-PARSING the structured log survives exactly that crash, because the log was already flushed to disk one line at a time.</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">run_summary.py</span></div>
@@ -657,6 +669,23 @@ for item in PRODUCTION_READY_CHECKLIST:
       <li>Deep observability/evaluation methodology and infrastructure-layer production engineering are both deliberately deferred to <code>llm-evaluation-for-everyone</code> and <code>ai-engineering-for-everyone</code> respectively.</li>
     </ul>
   </section>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a> <span>Amazon Builders&#x27; Library</span><br>Why a second try must do no harm.</li>
+    <li><a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">Timeouts, retries and backoff with jitter</a> <span>Amazon Builders&#x27; Library</span><br>Limits for time and for tries.</li>
+    <li><a href="https://sre.google/sre-book/monitoring-distributed-systems/">Monitoring Distributed Systems</a> <span>Google, SRE Book</span><br>What to watch when a system runs alone.</li>
+  </ul>
+</section>
+<!-- /sources -->
+
+  <div class="chapter-nav">
+    <a href="../../index.html">&larr; All Chapters</a>
+    <a href="quiz.html">Take the Quiz &rarr;</a>
+  </div>
 
 </main>
 <script src="../../assets/iso.js"></script>

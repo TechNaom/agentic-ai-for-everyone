@@ -58,6 +58,9 @@
 
   <section id="what-makes-agent" class="subtopic">
     <h2>1. What makes this an agent?</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "The circle of every agent", "stops": [{"art": "person", "name": "A wish", "col": 0, "lane": 0}, {"art": "robot", "name": "Think", "col": 1, "lane": 0}, {"art": "gear", "name": "Do", "col": 2, "lane": 1}, {"art": "photo", "name": "Look", "col": 1, "lane": 1}, {"art": "cup", "name": "The answer", "col": 2, "lane": 0}], "links": [[0, 1], [1, 2], [2, 3], [3, 1], [1, 4]], "steps": [{"at": 0, "card": "Is Cedar Hollow open?", "say": "A hiker asks: is the Cedar Hollow trail open?"}, {"at": 1, "card": "Is Cedar Hollow open?", "say": "The AI thinks: I don't know that. I have to look."}, {"at": 2, "card": "Trail data, please", "say": "So it does something. It opens the trail data."}, {"at": 3, "card": "Open today", "say": "What came back? \"Open today.\""}, {"at": 1, "card": "Open today", "say": "It thinks again: do I know enough now? Yes."}, {"at": 4, "card": "Yes, it is open", "say": "Now it answers. Think, do, look, and round again."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>Every agent in this course, no matter how sophisticated it eventually gets, runs the same four-step loop:</p>
     <div class="what-is">
       <span class="label">What is... the agent loop?</span>
@@ -68,6 +71,9 @@
 
   <section id="not-an-agent" class="subtopic">
     <h2>2. A single call is not an agent</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "You ask an AI: \"Is the trail open today?\" It answers at once, without looking anywhere. Can you trust it?", "options": ["Yes, it sounded sure", "No, it did not look"], "right": 1, "yes": "Yes. It only guessed, in a friendly voice.", "no": "How could it know about today?"}</script></div>
+<!-- /moving pictures -->
     <p>Before writing any agent code, a quick sanity check that the local model server is actually reachable &mdash; every example in this chapter depends on it:</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">check_ollama.py</span></div>
@@ -289,6 +295,9 @@ parsed arguments (a dict): {'trail_name': 'Eagle Ridge'}</code></pre>
 
   <section id="turning-decision" class="subtopic">
     <h2>6. Turning a decision into an observation</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The AI says: \"Please open the trail data.\" Who really opens it?", "options": ["The AI itself", "Your program"], "right": 1, "yes": "Yes. The AI only asks. Your program does it, and shows what came back.", "no": "It can only write words. Who has the hands?"}</script></div>
+<!-- /moving pictures -->
     <p>A tool call by itself doesn't answer the hiker's question &mdash; nothing has actually been looked up yet. The action step means executing the function for real, and the observation step means handing the result back to the model as new information.</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">execute_and_observe.py</span></div>
@@ -460,6 +469,9 @@ FINAL: The Cedar Hollow trail is currently closed due to storm damage. The weath
 
   <section id="guardrails" class="subtopic">
     <h2>10. Guardrails: stopping a runaway loop</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The AI asks for the same thing again and again. What stops it?", "options": ["It gets tired", "A limit that you set"], "right": 1, "yes": "Yes. For example: six rounds, and then stop.", "no": "A computer never gets tired!"}</script></div>
+<!-- /moving pictures -->
     <p>What happens if the model never decides it has enough information, and keeps requesting the same tool call forever? Real models occasionally do this &mdash; especially smaller, local ones. Simulating it with a stub that always asks for one more tool call, so this is reproducible without waiting on an actual runaway model:</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">guard_demo.py</span></div>
@@ -637,6 +649,18 @@ if __name__ == "__main__":
   </section>
 
   <p>Ready to check what stuck? Head to the interactive quiz next &mdash; every blank has a Check button, so you'll know instantly if you've got it.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a> <span>Yao and others, 2022</span><br>The paper behind the circle: think, do, look.</li>
+    <li><a href="https://www.anthropic.com/engineering/building-effective-agents">Building Effective AI Agents</a> <span>Anthropic</span><br>When you need an agent, and when a simple program is enough.</li>
+    <li><a href="https://arxiv.org/abs/2308.11432">A Survey on LLM based Autonomous Agents</a> <span>Wang and others, 2023</span><br>An overview of the parts of an agent.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

@@ -70,6 +70,9 @@
 
   <section id="two-shapes" class="subtopic">
     <h2>2. Two requests, two shapes of task</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "You make tea every morning. Do you need a new plan after each step?", "options": ["Yes", "No, I know all the steps"], "right": 1, "yes": "Yes. Some jobs are like tea. Others are like looking for a lost key.", "no": "Does the milk ever surprise you?"}</script></div>
+<!-- /moving pictures -->
     <p>Before writing any planning code, the tools ScoutBot needs &mdash; plain functions again, no framework, matching Chapter 1's pattern exactly:</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">tools.py</span></div>
@@ -254,6 +257,9 @@ for item in plan_from_model:
 
   <section id="executing-fixed" class="subtopic">
     <h2>5. Executing a fixed plan</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "A plan that is ready before you start", "stops": [{"art": "page", "name": "The plan", "col": 0, "lane": 0}, {"art": "gear", "name": "Step 1", "col": 1, "lane": 0}, {"art": "gear", "name": "Step 2", "col": 2, "lane": 0}, {"art": "gear", "name": "Step 3", "col": 3, "lane": 0}, {"art": "cup", "name": "The report", "col": 4, "lane": 0}], "links": [[0, 1], [1, 2], [2, 3], [3, 4]], "steps": [{"at": 0, "card": "3 steps", "say": "The AI thinks once and writes down three steps."}, {"at": 1, "card": "Company profile", "say": "Then only doing is left. Step 1."}, {"at": 2, "card": "+ the numbers", "say": "Step 2."}, {"at": 3, "card": "+ the news", "say": "Step 3."}, {"at": 4, "card": "The report", "say": "Done. It had to think only once, so it was quick and cheap."}]}</script></figure>
+<!-- /moving pictures -->
     <p>Once the plan exists as data, running it needs no further reasoning calls at all &mdash; just a loop over the list, executing each step and collecting results:</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">fixed_plan.py (continued)</span></div>
@@ -445,6 +451,9 @@ Company Snapshot: Brightwave Robotics
 
   <section id="running-emergent" class="subtopic">
     <h2>8. Running the emergent loop on a real investigation</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "A plan that grows on the way", "stops": [{"art": "question", "name": "What happened?", "col": 0, "lane": 0}, {"art": "robot", "name": "What next?", "col": 1, "lane": 0}, {"art": "book", "name": "The news", "col": 1, "lane": 1}, {"art": "person", "name": "Who is the boss?", "col": 2, "lane": 1}, {"art": "bulb", "name": "The reason", "col": 2, "lane": 0}], "links": [[0, 1], [1, 2], [2, 1], [1, 3], [3, 1], [1, 4]], "steps": [{"at": 0, "card": "Why did it fall?", "say": "A company lost a lot of value. Why?"}, {"at": 1, "card": "Why did it fall?", "say": "Nobody knows the steps yet. So: only the first one."}, {"at": 2, "card": "The boss left!", "say": "It reads the news. The boss has left!"}, {"at": 1, "card": "The boss left!", "say": "That changes the next step."}, {"at": 3, "card": "Who comes now?", "say": "So it looks: who was that, and who comes now?"}, {"at": 1, "card": "Nobody yet", "say": "Is it enough? Yes."}, {"at": 4, "card": "No new boss yet", "say": "The reason is found. No plan could have known that before."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">run_emergent.py</span></div>
       <pre><code>print("--- Investigating: why did Brightwave Robotics stock drop this week? ---")
@@ -577,6 +586,9 @@ for item in PRECOMMITTED_INVESTIGATION_PLAN:
 
   <section id="heuristic" class="subtopic">
     <h2>12. A decision heuristic: fixed vs. emergent</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Every step is needed, whatever the others say. Which plan do you take?", "options": ["One that is ready before", "One that grows"], "right": 0, "yes": "Yes. If a step can change the next one, take the other.", "no": "Can one of the steps surprise you?"}</script></div>
+<!-- /moving pictures -->
     <p>Sections 10-11 generalize into two yes/no questions a builder can ask about any task before writing the agent:</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">heuristic.py</span></div>
@@ -792,6 +804,18 @@ EMERGENT investigation (2 adaptive steps):
   </section>
 
   <p>Ready to check what stuck? Head to the interactive quiz next &mdash; every blank has a Check button, so you'll know instantly if you've got it.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2305.04091">Plan-and-Solve Prompting</a> <span>Wang and others, 2023</span><br>First make a plan, then solve.</li>
+    <li><a href="https://arxiv.org/abs/2305.18323">ReWOO: Decoupling Reasoning from Observations</a> <span>Xu and others, 2023</span><br>The whole plan before the first step, and what it saves.</li>
+    <li><a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a> <span>Yao and others, 2022</span><br>The other way: one step at a time.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

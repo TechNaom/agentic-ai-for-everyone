@@ -213,6 +213,9 @@ escalate_to_editor: {'escalated': True, 'reason': 'source credibility unverified
 
   <section id="naive-baseline" class="subtopic">
     <h2>4. The naive baseline: "did it produce an answer" as the only check</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The agent answered. Is that already a success?", "options": ["Yes", "Only if it is right"], "right": 1, "yes": "Yes. An answer is quickly given.", "no": "Even if the answer is wrong?"}</script></div>
+<!-- /moving pictures -->
     <p>Before building any real metric, here's what a naive "it worked" check looks like -- the same naive-baseline technique every chapter so far has used to demonstrate its own missing layer:</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">naive_baseline.py</span></div>
@@ -348,6 +351,9 @@ correct-order trace correctness:   True</code></pre>
 
   <section id="gap" class="subtopic">
     <h2>8. Why the two metrics disagree -- on purpose</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "A pupil writes the right result, but the way there is wrong. What do you say?", "options": ["All good", "Lucky this time"], "right": 1, "yes": "Yes. That is why we look at the goal and at the way.", "no": "Will it work the next time too?"}</script></div>
+<!-- /moving pictures -->
     <p>Putting Sections 5-7 together on the exact same buggy run:</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">the_gap.py</span></div>
@@ -421,6 +427,9 @@ T5: expects 3 steps -> ['search_archive', 'cross_check_claim', 'draft_citation']
 
   <section id="harness-run" class="subtopic">
     <h2>10. Running the harness N times per task</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "One time is no time", "stops": [{"art": "page", "name": "5 tasks", "col": 0, "lane": 0}, {"art": "robot", "name": "Each one 20 times", "col": 1, "lane": 0}, {"art": "star", "name": "Goal reached?", "col": 2, "lane": 0}, {"art": "map", "name": "The right way?", "col": 3, "lane": 0}, {"art": "chip", "name": "The report", "col": 4, "lane": 0}], "links": [[0, 1], [1, 2], [2, 3], [3, 4]], "steps": [{"at": 0, "card": "5 tasks", "say": "Take five tasks, and write down before what is right."}, {"at": 1, "card": "100 runs", "say": "Let the agent do each one twenty times. It is not the same every time!"}, {"at": 2, "card": "100 runs", "say": "How often did it reach the goal?"}, {"at": 3, "card": "100 runs", "say": "And did it go the right way, or was it only lucky?"}, {"at": 4, "card": "The numbers", "say": "Now you have numbers and not only a feeling."}]}</script></figure>
+<!-- /moving pictures -->
     <p>Section 2's live result (1/6 matched the expected first step) is real, but six runs of one step is too small a sample to report a reliability number from, and running 100 live calls per task, five tasks deep, would blow well past this course's 450-seconds-per-call budget policy summed over a session. So the N-run harness below uses a <strong>seeded deterministic simulation</strong>, disclosed here rather than silently substituted: its per-step error rate (0.17) is calibrated directly from Section 2's own live result (1 matched, 5 did not, out of 6 -- a comparable miss rate), not an invented number.</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">harness.py</span></div>
@@ -581,6 +590,9 @@ second half avg correctness: 0.6</code></pre>
 
   <section id="cost" class="subtopic">
     <h2>13. Cost-per-success</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "10 runs cost 10 rupees. Only 5 were good. What does one good one cost?", "options": ["1 rupee", "2 rupees"], "right": 1, "yes": "Yes. You pay for the bad ones too.", "no": "Who pays for the five bad ones?"}</script></div>
+<!-- /moving pictures -->
     <div class="what-is">
       <span class="label">What is... cost-per-success?</span>
       Total spend across a batch of runs, divided by the number of those runs that actually succeeded -- not cost-per-run, which quietly hides the cost of every failed attempt that still consumed tokens and tool calls. Chapter 8 (cost and latency control) goes deep on <em>reducing</em> this number; this chapter's job is only to know how to measure it honestly first.
@@ -783,6 +795,17 @@ print(classify_eval_gap(full_setup))</code></pre>
   </section>
 
   <p>Ready to check what stuck? Head to the interactive quiz next &mdash; every blank has a Check button, so you'll know instantly if you've got it.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2406.12045">τ-bench: Tool-Agent-User Interaction in Real-World Domains</a> <span>Yao and others, 2024</span><br>Does it work every time, or only once?</li>
+    <li><a href="https://arxiv.org/abs/2308.03688">AgentBench: Evaluating LLMs as Agents</a> <span>Liu and others, 2023</span><br>Agents in eight different worlds.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

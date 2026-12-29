@@ -1,0 +1,141 @@
+{
+ "page": "chapters/chapter-01-the-agent-loop-building-your-first-autonomous-agent/lesson.html",
+ "after": {
+  "what-makes-agent": [
+   {
+    "flow": {
+     "title": "The circle of every agent",
+     "stops": [
+      {
+       "art": "person",
+       "name": "A wish",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "Think",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "Do",
+       "col": 2,
+       "lane": 1
+      },
+      {
+       "art": "photo",
+       "name": "Look",
+       "col": 1,
+       "lane": 1
+      },
+      {
+       "art": "cup",
+       "name": "The answer",
+       "col": 2,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Is Cedar Hollow open?",
+       "say": "A hiker asks: is the Cedar Hollow trail open?"
+      },
+      {
+       "at": 1,
+       "card": "Is Cedar Hollow open?",
+       "say": "The AI thinks: I don't know that. I have to look."
+      },
+      {
+       "at": 2,
+       "card": "Trail data, please",
+       "say": "So it does something. It opens the trail data."
+      },
+      {
+       "at": 3,
+       "card": "Open today",
+       "say": "What came back? \"Open today.\""
+      },
+      {
+       "at": 1,
+       "card": "Open today",
+       "say": "It thinks again: do I know enough now? Yes."
+      },
+      {
+       "at": 4,
+       "card": "Yes, it is open",
+       "say": "Now it answers. Think, do, look, and round again."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "not-an-agent": [
+   {
+    "pick": {
+     "q": "You ask an AI: \"Is the trail open today?\" It answers at once, without looking anywhere. Can you trust it?",
+     "options": [
+      "Yes, it sounded sure",
+      "No, it did not look"
+     ],
+     "right": 1,
+     "yes": "Yes. It only guessed, in a friendly voice.",
+     "no": "How could it know about today?"
+    }
+   }
+  ],
+  "turning-decision": [
+   {
+    "pick": {
+     "q": "The AI says: \"Please open the trail data.\" Who really opens it?",
+     "options": [
+      "The AI itself",
+      "Your program"
+     ],
+     "right": 1,
+     "yes": "Yes. The AI only asks. Your program does it, and shows what came back.",
+     "no": "It can only write words. Who has the hands?"
+    }
+   }
+  ],
+  "guardrails": [
+   {
+    "pick": {
+     "q": "The AI asks for the same thing again and again. What stops it?",
+     "options": [
+      "It gets tired",
+      "A limit that you set"
+     ],
+     "right": 1,
+     "yes": "Yes. For example: six rounds, and then stop.",
+     "no": "A computer never gets tired!"
+    }
+   }
+  ]
+ }
+}

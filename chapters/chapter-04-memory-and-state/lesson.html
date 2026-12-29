@@ -62,6 +62,9 @@
 
   <section id="two-kinds" class="subtopic">
     <h2>1. Two kinds of memory, defined against Chapters 1-3</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "You tell a trainer today: \"My knee hurts.\" Next month they ask you to jump. What went wrong?", "options": ["They did not write it down", "Nothing"], "right": 0, "yes": "Yes. An agent needs a notebook too.", "no": "And your knee?"}</script></div>
+<!-- /moving pictures -->
     <p>Every agent this course has built so far already has <em>working memory</em> — it just never had a name, because there was never a second kind to distinguish it from:</p>
     <div class="what-is">
       <span class="label">What is... short-term working memory?</span>
@@ -215,6 +218,9 @@ after write: {'injuries': ['left knee soreness reported 2026-09-24'], 'preferenc
 
   <section id="two-processes" class="subtopic">
     <h2>5. Proof across two genuinely separate processes</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "From today into next month", "stops": [{"art": "person", "name": "Monday", "col": 0, "lane": 0}, {"art": "robot", "name": "The agent", "col": 1, "lane": 0}, {"art": "book", "name": "The notebook", "col": 2, "lane": 0}, {"art": "robot", "name": "A new agent", "col": 2, "lane": 1}, {"art": "cup", "name": "A good plan", "col": 1, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [3, 4]], "steps": [{"at": 0, "card": "My knee hurts", "say": "On Monday you say: my knee hurts."}, {"at": 1, "card": "My knee hurts", "say": "The agent hears it. When it is switched off, it forgets everything."}, {"at": 2, "card": "Knee: be careful", "say": "So it writes one line into the notebook."}, {"at": 3, "card": "Knee: be careful", "say": "A month later it starts new, and first of all reads the notebook."}, {"at": 4, "card": "No jumping", "say": "\"Today without jumping, because of your knee.\""}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>The strongest possible demonstration that this is real persistence, not just a variable living a bit longer in the same script: two separate files, run as two separate <code>python3</code> invocations, with the second one started only after the first has fully exited.</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">session1.py</span></div>
@@ -273,6 +279,9 @@ Session 2 starts with 2 messages already in working memory (0 would mean the fac
 
   <section id="what-to-promote" class="subtopic">
     <h2>6. Deciding what to persist: promote-worthy vs. routine</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "What belongs in the notebook?", "options": ["\"Hello, how are you?\"", "\"I am allergic to nuts.\""], "right": 1, "yes": "Yes. Only what still counts next month.", "no": "Is that still important next month?"}</script></div>
+<!-- /moving pictures -->
     <p>Persisting <em>every</em> message would work mechanically but defeats the point — a store meant to hold a few durable facts would fill with "what's on my plan today?" and "cool, thanks!" a thousand times over. This decision — is this specific message worth writing to long-term storage? — was tested live against the local model this session:</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">promote_check.py</span></div>
@@ -439,6 +448,9 @@ BUG CONFIRMED: the injury fact is gone -- overwritten, not merged.</code></pre>
 
   <section id="overwrite-fix" class="subtopic">
     <h2>10. The fix: read-modify-write</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Do not throw away the old line", "stops": [{"art": "star", "name": "Something new", "col": 0, "lane": 0}, {"art": "book", "name": "Read the old", "col": 1, "lane": 0}, {"art": "gear", "name": "Put together", "col": 2, "lane": 0}, {"art": "book", "name": "Write it back", "col": 3, "lane": 0}], "links": [[0, 1], [1, 2], [2, 3]], "steps": [{"at": 0, "card": "Likes mornings", "say": "There is something new: this person likes to train in the morning."}, {"at": 1, "card": "Knee: be careful", "say": "Do not write yet! First read what is there."}, {"at": 2, "card": "Knee + mornings", "say": "Put both together."}, {"at": 3, "card": "Knee + mornings", "say": "And write it back. Whoever writes at once loses the knee."}]}</script></figure>
+<!-- /moving pictures -->
     <p>The fix loads the member's existing facts <em>first</em>, then appends to them — the same discipline Section 4's <code>remember_injury</code> already used correctly, which is why that first function never showed this bug:</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">overwrite_fix.py</span></div>
@@ -817,6 +829,17 @@ no known risk pattern matched</code></pre>
   </section>
 
   <p>Ready to check what stuck? Head to the interactive quiz next &mdash; every blank has a Check button, so you'll know instantly if you've got it.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2310.08560">MemGPT: Towards LLMs as Operating Systems</a> <span>Packer and others, 2023</span><br>Short memory and long memory, like in a computer.</li>
+    <li><a href="https://arxiv.org/abs/2304.03442">Generative Agents: Interactive Simulacra of Human Behavior</a> <span>Park and others, 2023</span><br>Agents that remember and choose what is important.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

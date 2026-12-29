@@ -155,6 +155,9 @@ print(r.choices[0].message.content)</code></pre>
 
   <section id="naive-selection" class="subtopic">
     <h2>3. The naive baseline: topical-keyword selection fails</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "\"My internet is slow.\" Do you start the long line test at once?", "options": ["Yes, it says internet", "First see if there is a known fault"], "right": 1, "yes": "Yes. The quick, sure look comes first.", "no": "It takes long. What if the whole street has no internet?"}</script></div>
+<!-- /moving pictures -->
     <p>The tempting first implementation of tool selection is keyword matching against the tool's name or description — "internet," "down," "slow" all sound like they belong to <code>run_line_diagnostic</code>:</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">selection.py</span></div>
@@ -187,6 +190,9 @@ correct tool: check_account_status -> {'status': 'suspended', 'reason': 'non-pay
 
   <section id="right-selection" class="subtopic">
     <h2>4. Choosing the right tool: cheapest decisive signal first</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "The cheapest look comes first", "stops": [{"art": "person", "name": "Slow internet", "col": 0, "lane": 0}, {"art": "map", "name": "A fault here?", "col": 1, "lane": 0}, {"art": "coin", "name": "Bill paid?", "col": 2, "lane": 0}, {"art": "gear", "name": "Test the line", "col": 3, "lane": 0}, {"art": "yes", "name": "The answer", "col": 2, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [1, 4], [2, 4], [3, 4]], "steps": [{"at": 0, "card": "It is slow!", "say": "A customer calls: my internet is slow."}, {"at": 1, "card": "It is slow!", "say": "Is there a known fault in the street? That takes a second."}, {"at": null, "card": "", "say": "If yes, we have the answer already.", "lit": [1, 4]}, {"at": 2, "card": "No fault", "say": "No fault. Is the account all right? Also quick."}, {"at": 3, "card": "Account is fine", "say": "Only now the long test of the line."}, {"at": 4, "card": "The line is weak", "say": "The line is weak. Now we know, and we did not waste time."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>The fix isn't a smarter keyword list — it's checking the <em>cheapest, most decisive</em> signal first, and only reaching for a more expensive or less certain tool if that signal doesn't already resolve the question:</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">selection.py (continued)</span></div>
@@ -320,6 +326,9 @@ print(f"tool: {tool2}, result: {result2}")</code></pre>
 
   <section id="three-failure-types" class="subtopic">
     <h2>7. Tool failure as a first-class case: three distinct types</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "A tool answers quickly and politely, but the answer is wrong. Is that a failure?", "options": ["No, it answered", "Yes, the worst kind"], "right": 1, "yes": "Yes. Nobody notices it.", "no": "And who would notice?"}</script></div>
+<!-- /moving pictures -->
     <p>Chapters 1-2 each handled one clean failure shape: a tool returns <code>{"error": "..."}</code>, and the caller checks for the <code>"error"</code> key. Real tool failures don't all look like that. This chapter treats three genuinely different failure types as first-class, because each one needs a different response:</p>
     <div class="what-is">
       <span class="label">What is... the three failure types this chapter treats distinctly?</span>
@@ -485,6 +494,9 @@ print(restart_modem_with_outcome_check("acct-1029", "27601"))</code></pre>
 
   <section id="differentiated-retry" class="subtopic">
     <h2>11. Why "retry on error" is the wrong abstraction</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Three troubles, three ways", "stops": [{"art": "gear", "name": "The tool", "col": 0, "lane": 0}, {"art": "question", "name": "What went wrong?", "col": 1, "lane": 0}, {"art": "clock", "name": "Too slow", "col": 2, "lane": 0}, {"art": "page", "name": "Not readable", "col": 2, "lane": 1}, {"art": "star", "name": "Looks right", "col": 2, "lane": 2}], "links": [[0, 1], [1, 2], [1, 3], [1, 4], [2, 0]], "steps": [{"at": 0, "card": "Test the line", "say": "A tool should do something."}, {"at": 1, "card": "Trouble!", "say": "It goes wrong. First ask: what kind of trouble?"}, {"at": null, "card": "", "say": "It sent something that nobody can read? Asking again brings the same.", "lit": [3]}, {"at": null, "card": "", "say": "It said \"done\", but the modem still does not work? Check it yourself.", "lit": [4]}, {"at": 2, "card": "Too slow", "say": "It was only too slow?"}, {"at": 0, "card": "Once more", "say": "Then try again. But only two or three times."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>Sections 8-10 together make one point concrete: a single <code>try/except: retry</code> wrapper is actively wrong for at least two of these three failure types. Applied uniformly, it would retry a malformed-output failure uselessly (Section 9 proved the result doesn't change) and it would never even notice Section 10's failure, because nothing raised or errored in the first place.</p>
     <table>
       <thead><tr><th>Failure type</th><th>Detectable how</th><th>Correct policy</th></tr></thead>
@@ -694,6 +706,18 @@ clean_success</code></pre>
   </section>
 
   <p>Ready to check what stuck? Head to the interactive quiz next &mdash; every blank has a Check button, so you'll know instantly if you've got it.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2302.04761">Toolformer: Language Models Can Teach Themselves to Use Tools</a> <span>Schick and others, 2023</span><br>How a model learns when to use a tool.</li>
+    <li><a href="https://arxiv.org/abs/2305.15334">Gorilla: Large Language Model Connected with Massive APIs</a> <span>Patil and others, 2023</span><br>Choosing the right tool out of very many.</li>
+    <li><a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">Timeouts, retries and backoff with jitter</a> <span>Amazon Builders&#x27; Library</span><br>When to try again, and when not.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

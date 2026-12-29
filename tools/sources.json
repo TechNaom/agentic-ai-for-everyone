@@ -1,0 +1,334 @@
+{
+ "links": {
+  "injection": [
+   "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+   "Prompt Injection Prevention",
+   "LLM Prompt Injection Prevention Cheat Sheet",
+   "OWASP"
+  ],
+  "sremon": [
+   "https://sre.google/sre-book/monitoring-distributed-systems/",
+   "Monitoring",
+   "Monitoring Distributed Systems",
+   "Google, SRE Book"
+  ],
+  "caching": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "Prompt caching",
+   "Prompt caching",
+   "Claude documentation"
+  ],
+  "nist": [
+   "https://www.nist.gov/itl/ai-risk-management-framework",
+   "AI Risk Management Framework",
+   "AI Risk Management Framework",
+   "NIST, the US standards institute"
+  ],
+  "selfrefine": [
+   "https://arxiv.org/abs/2303.17651",
+   "Self-Refine",
+   "Self-Refine: Iterative Refinement with Self-Feedback",
+   "Madaan and others, 2023"
+  ],
+  "react": [
+   "https://arxiv.org/abs/2210.03629",
+   "ReAct",
+   "ReAct: Synergizing Reasoning and Acting in Language Models",
+   "Yao and others, 2022"
+  ],
+  "toolformer": [
+   "https://arxiv.org/abs/2302.04761",
+   "Toolformer",
+   "Toolformer: Language Models Can Teach Themselves to Use Tools",
+   "Schick and others, 2023"
+  ],
+  "reflexion": [
+   "https://arxiv.org/abs/2303.11366",
+   "Reflexion",
+   "Reflexion: Language Agents with Verbal Reinforcement Learning",
+   "Shinn and others, 2023"
+  ],
+  "autogen": [
+   "https://arxiv.org/abs/2308.08155",
+   "AutoGen",
+   "AutoGen: applications with several agents that talk",
+   "Wu and others, 2023"
+  ],
+  "frugal": [
+   "https://arxiv.org/abs/2305.05176",
+   "FrugalGPT",
+   "FrugalGPT: using large models while spending less",
+   "Chen and others, 2023"
+  ],
+  "agentsurvey": [
+   "https://arxiv.org/abs/2308.11432",
+   "Survey on Large Language Model based Autonomous Agents",
+   "A Survey on LLM based Autonomous Agents",
+   "Wang and others, 2023"
+  ],
+  "plansolve": [
+   "https://arxiv.org/abs/2305.04091",
+   "Plan-and-Solve Prompting",
+   "Plan-and-Solve Prompting",
+   "Wang and others, 2023"
+  ],
+  "rewoo": [
+   "https://arxiv.org/abs/2305.18323",
+   "ReWOO",
+   "ReWOO: Decoupling Reasoning from Observations",
+   "Xu and others, 2023"
+  ],
+  "gorilla": [
+   "https://arxiv.org/abs/2305.15334",
+   "Gorilla",
+   "Gorilla: Large Language Model Connected with Massive APIs",
+   "Patil and others, 2023"
+  ],
+  "memgpt": [
+   "https://arxiv.org/abs/2310.08560",
+   "MemGPT",
+   "MemGPT: Towards LLMs as Operating Systems",
+   "Packer and others, 2023"
+  ],
+  "genagents": [
+   "https://arxiv.org/abs/2304.03442",
+   "Generative Agents",
+   "Generative Agents: Interactive Simulacra of Human Behavior",
+   "Park and others, 2023"
+  ],
+  "cannotself": [
+   "https://arxiv.org/abs/2310.01798",
+   "Cannot Self-Correct Reasoning Yet",
+   "Large Language Models Cannot Self-Correct Reasoning Yet",
+   "Huang and others, 2023"
+  ],
+  "agentdojo": [
+   "https://arxiv.org/abs/2406.13352",
+   "AgentDojo",
+   "AgentDojo: testing attacks on agents and defences",
+   "Debenedetti and others, 2024"
+  ],
+  "taubench": [
+   "https://arxiv.org/abs/2406.12045",
+   "Tool-Agent-User Interaction",
+   "τ-bench: Tool-Agent-User Interaction in Real-World Domains",
+   "Yao and others, 2024"
+  ],
+  "agentbench": [
+   "https://arxiv.org/abs/2308.03688",
+   "AgentBench",
+   "AgentBench: Evaluating LLMs as Agents",
+   "Liu and others, 2023"
+  ],
+  "backoff": [
+   "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+   "Timeouts, retries",
+   "Timeouts, retries and backoff with jitter",
+   "Amazon Builders' Library"
+  ],
+  "idem": [
+   "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+   "Making retries safe",
+   "Making retries safe with idempotent APIs",
+   "Amazon Builders' Library"
+  ],
+  "mast": [
+   "https://arxiv.org/abs/2503.13657",
+   "Why Do Multi-Agent",
+   "Why Do Multi-Agent LLM Systems Fail?",
+   "Cemri and others, 2025"
+  ],
+  "camel": [
+   "https://arxiv.org/abs/2303.17760",
+   "CAMEL",
+   "CAMEL: agents that talk to each other",
+   "Li and others, 2023"
+  ],
+  "adr": [
+   "https://adr.github.io/",
+   "Architectural Decision Records",
+   "Architectural Decision Records",
+   "ADR organisation on GitHub"
+  ],
+  "effective": [
+   "https://www.anthropic.com/engineering/building-effective-agents",
+   "Building Effective",
+   "Building Effective AI Agents",
+   "Anthropic"
+  ],
+  "multiresearch": [
+   "https://www.anthropic.com/engineering/multi-agent-research-system",
+   "multi-agent research system",
+   "How we built our multi-agent research system",
+   "Anthropic"
+  ]
+ },
+ "lessons": {
+  "01": [
+   [
+    "react",
+    "The paper behind the circle: think, do, look."
+   ],
+   [
+    "effective",
+    "When you need an agent, and when a simple program is enough."
+   ],
+   [
+    "agentsurvey",
+    "An overview of the parts of an agent."
+   ]
+  ],
+  "02": [
+   [
+    "plansolve",
+    "First make a plan, then solve."
+   ],
+   [
+    "rewoo",
+    "The whole plan before the first step, and what it saves."
+   ],
+   [
+    "react",
+    "The other way: one step at a time."
+   ]
+  ],
+  "03": [
+   [
+    "toolformer",
+    "How a model learns when to use a tool."
+   ],
+   [
+    "gorilla",
+    "Choosing the right tool out of very many."
+   ],
+   [
+    "backoff",
+    "When to try again, and when not."
+   ]
+  ],
+  "04": [
+   [
+    "memgpt",
+    "Short memory and long memory, like in a computer."
+   ],
+   [
+    "genagents",
+    "Agents that remember and choose what is important."
+   ]
+  ],
+  "05": [
+   [
+    "reflexion",
+    "Learning from a mistake with words."
+   ],
+   [
+    "selfrefine",
+    "Write, criticise, improve."
+   ],
+   [
+    "cannotself",
+    "Why a check needs something real to compare with."
+   ]
+  ],
+  "06": [
+   [
+    "agentdojo",
+    "Attacks and defences, tested."
+   ],
+   [
+    "injection",
+    "How to protect yourself against hidden orders."
+   ],
+   [
+    "nist",
+    "How organisations look at the risks of AI."
+   ]
+  ],
+  "07": [
+   [
+    "taubench",
+    "Does it work every time, or only once?"
+   ],
+   [
+    "agentbench",
+    "Agents in eight different worlds."
+   ]
+  ],
+  "08": [
+   [
+    "frugal",
+    "Small model first, big one only when needed."
+   ],
+   [
+    "caching",
+    "Pay less for text that you send again."
+   ],
+   [
+    "backoff",
+    "Waiting and trying again, done well."
+   ]
+  ],
+  "09": [
+   [
+    "multiresearch",
+    "A leader and helpers, in a real product."
+   ],
+   [
+    "autogen",
+    "A well-known way to connect several agents."
+   ],
+   [
+    "mast",
+    "Where groups of agents go wrong."
+   ]
+  ],
+  "10": [
+   [
+    "camel",
+    "Two agents who solve a task by talking."
+   ],
+   [
+    "mast",
+    "The typical misunderstandings, sorted."
+   ]
+  ],
+  "11": [
+   [
+    "idem",
+    "Why a second try must do no harm."
+   ],
+   [
+    "backoff",
+    "Limits for time and for tries."
+   ],
+   [
+    "sremon",
+    "What to watch when a system runs alone."
+   ]
+  ],
+  "12": [
+   [
+    "effective",
+    "Begin with the simplest thing that works."
+   ],
+   [
+    "adr",
+    "How to write down a decision, with its reason."
+   ]
+  ],
+  "13": [
+   [
+    "mast",
+    "A list to test your own design against."
+   ],
+   [
+    "taubench",
+    "How to show that it works again and again."
+   ],
+   [
+    "adr",
+    "The form for your decision."
+   ]
+  ]
+ }
+}

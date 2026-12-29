@@ -1,0 +1,220 @@
+{
+ "page": "chapters/chapter-02-planning-and-task-decomposition/lesson.html",
+ "after": {
+  "two-shapes": [
+   {
+    "pick": {
+     "q": "You make tea every morning. Do you need a new plan after each step?",
+     "options": [
+      "Yes",
+      "No, I know all the steps"
+     ],
+     "right": 1,
+     "yes": "Yes. Some jobs are like tea. Others are like looking for a lost key.",
+     "no": "Does the milk ever surprise you?"
+    }
+   }
+  ],
+  "executing-fixed": [
+   {
+    "flow": {
+     "title": "A plan that is ready before you start",
+     "stops": [
+      {
+       "art": "page",
+       "name": "The plan",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "Step 1",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "Step 2",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "Step 3",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "cup",
+       "name": "The report",
+       "col": 4,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "3 steps",
+       "say": "The AI thinks once and writes down three steps."
+      },
+      {
+       "at": 1,
+       "card": "Company profile",
+       "say": "Then only doing is left. Step 1."
+      },
+      {
+       "at": 2,
+       "card": "+ the numbers",
+       "say": "Step 2."
+      },
+      {
+       "at": 3,
+       "card": "+ the news",
+       "say": "Step 3."
+      },
+      {
+       "at": 4,
+       "card": "The report",
+       "say": "Done. It had to think only once, so it was quick and cheap."
+      }
+     ]
+    }
+   }
+  ],
+  "running-emergent": [
+   {
+    "flow": {
+     "title": "A plan that grows on the way",
+     "stops": [
+      {
+       "art": "question",
+       "name": "What happened?",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "What next?",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "book",
+       "name": "The news",
+       "col": 1,
+       "lane": 1
+      },
+      {
+       "art": "person",
+       "name": "Who is the boss?",
+       "col": 2,
+       "lane": 1
+      },
+      {
+       "art": "bulb",
+       "name": "The reason",
+       "col": 2,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Why did it fall?",
+       "say": "A company lost a lot of value. Why?"
+      },
+      {
+       "at": 1,
+       "card": "Why did it fall?",
+       "say": "Nobody knows the steps yet. So: only the first one."
+      },
+      {
+       "at": 2,
+       "card": "The boss left!",
+       "say": "It reads the news. The boss has left!"
+      },
+      {
+       "at": 1,
+       "card": "The boss left!",
+       "say": "That changes the next step."
+      },
+      {
+       "at": 3,
+       "card": "Who comes now?",
+       "say": "So it looks: who was that, and who comes now?"
+      },
+      {
+       "at": 1,
+       "card": "Nobody yet",
+       "say": "Is it enough? Yes."
+      },
+      {
+       "at": 4,
+       "card": "No new boss yet",
+       "say": "The reason is found. No plan could have known that before."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "heuristic": [
+   {
+    "pick": {
+     "q": "Every step is needed, whatever the others say. Which plan do you take?",
+     "options": [
+      "One that is ready before",
+      "One that grows"
+     ],
+     "right": 0,
+     "yes": "Yes. If a step can change the next one, take the other.",
+     "no": "Can one of the steps surprise you?"
+    }
+   }
+  ]
+ }
+}

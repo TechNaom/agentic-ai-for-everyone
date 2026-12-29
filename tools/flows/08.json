@@ -1,0 +1,151 @@
+{
+ "page": "chapters/chapter-08-cost-and-latency-control-of-agent-loops/lesson.html",
+ "after": {
+  "accounting": [
+   {
+    "pick": {
+     "q": "Your phone bill is much too high. What do you want to see?",
+     "options": [
+      "Only the sum",
+      "Each call by itself"
+     ],
+     "right": 1,
+     "yes": "Yes. With an agent you look at each step.",
+     "no": "Then you know that it is a lot. But why?"
+    }
+   }
+  ],
+  "assembled": [
+   {
+    "flow": {
+     "title": "Four ways to save, one after another",
+     "stops": [
+      {
+       "art": "page",
+       "name": "A step",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "coin",
+       "name": "Money left?",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "box",
+       "name": "Asked before?",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "question",
+       "name": "Easy or hard?",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "Small model",
+       "col": 4,
+       "lane": 0
+      },
+      {
+       "art": "trophy",
+       "name": "Big model",
+       "col": 4,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "The next step",
+       "say": "The agent wants to do the next step."
+      },
+      {
+       "at": 1,
+       "card": "The next step",
+       "say": "Is there something left of the money for this task? If not, stop."
+      },
+      {
+       "at": 2,
+       "card": "The next step",
+       "say": "Did we ask exactly this before? Then take the old answer, for free."
+      },
+      {
+       "at": 3,
+       "card": "The next step",
+       "say": "New? Then: is it easy or hard?"
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "A hard one goes to the big, expensive model.",
+       "lit": [
+        3,
+        5
+       ]
+      },
+      {
+       "at": 4,
+       "card": "The next step",
+       "say": "An easy one goes to the small one. Quick and cheap."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "parallel": [
+   {
+    "pick": {
+     "q": "The rice takes 20 minutes, the curry 30. You cook both at the same time. How long do you wait?",
+     "options": [
+      "50 minutes",
+      "30 minutes"
+     ],
+     "right": 1,
+     "yes": "Yes. But only if one does not need the other.",
+     "no": "Do you wait beside the rice before you begin with the curry?"
+    }
+   }
+  ],
+  "percentiles": [
+   {
+    "pick": {
+     "q": "Nine answers take 1 second, one takes 60. Is the average a good picture?",
+     "options": [
+      "Yes",
+      "No, one person waited a full minute"
+     ],
+     "right": 1,
+     "yes": "Yes. So look at the slowest ones as well.",
+     "no": "The average is about 7 seconds. Did anybody wait 7 seconds?"
+    }
+   }
+  ]
+ }
+}

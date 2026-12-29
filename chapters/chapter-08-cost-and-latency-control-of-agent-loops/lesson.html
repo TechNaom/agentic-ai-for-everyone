@@ -171,6 +171,9 @@ strong-style: (94.45, "A classic case of verifying information through multiple 
 
   <section id="accounting" class="subtopic">
     <h2>3. Token/cost accounting per loop step</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Your phone bill is much too high. What do you want to see?", "options": ["Only the sum", "Each call by itself"], "right": 1, "yes": "Yes. With an agent you look at each step.", "no": "Then you know that it is a lot. But why?"}</script></div>
+<!-- /moving pictures -->
     <div class="what-is">
       <span class="label">What is... per-step accounting, and why per-step, not per-run?</span>
       Logging tokens in, tokens out, dollar cost, model used, and latency for EVERY individual tool-selection/model step inside a run -- not just one total at the end. A per-run total can't tell you which step is expensive; a per-step log can, which is what Sections 5-11's techniques each need to target correctly.
@@ -444,6 +447,9 @@ cache hits: 1 misses: 2</code></pre>
 
   <section id="parallel" class="subtopic">
     <h2>9. Parallel tool calls: a real measured 3.2x on two independent calls</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The rice takes 20 minutes, the curry 30. You cook both at the same time. How long do you wait?", "options": ["50 minutes", "30 minutes"], "right": 1, "yes": "Yes. But only if one does not need the other.", "no": "Do you wait beside the rice before you begin with the curry?"}</script></div>
+<!-- /moving pictures -->
     <div class="what-is">
       <span class="label">What is... parallel tool calls, and when is it safe?</span>
       Running two or more tool calls concurrently instead of one after another -- safe ONLY when the calls are genuinely independent (neither needs the other's result as input). <code>search_archive</code> and, separately, checking a known source's credibility from a fixed table are independent; <code>cross_check_claim</code> is NOT independent of <code>search_archive</code>'s result, since it needs the actual record text.
@@ -492,6 +498,9 @@ parallel total:   1.61</code></pre>
 
   <section id="percentiles" class="subtopic">
     <h2>10. Latency percentiles: p50/p95, not just the mean</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Nine answers take 1 second, one takes 60. Is the average a good picture?", "options": ["Yes", "No, one person waited a full minute"], "right": 1, "yes": "Yes. So look at the slowest ones as well.", "no": "The average is about 7 seconds. Did anybody wait 7 seconds?"}</script></div>
+<!-- /moving pictures -->
     <div class="what-is">
       <span class="label">What is... p50/p95, and why not just report an average?</span>
       p50 (the median) is the latency half of all runs beat; p95 is the latency 95% of runs beat -- meaning 1 in 20 runs is SLOWER than the reported p95. An average can look perfectly reasonable while hiding a long tail of genuinely bad runs that p95 exposes directly. A production SLO is almost always stated in p95 or p99 terms, not a mean, for exactly this reason.
@@ -597,6 +606,9 @@ print("cheap tier today:", LOCAL_OLLAMA["base_url"])</code></pre>
 
   <section id="assembled" class="subtopic">
     <h2>12. All five techniques applied to FactScout</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Four ways to save, one after another", "stops": [{"art": "page", "name": "A step", "col": 0, "lane": 0}, {"art": "coin", "name": "Money left?", "col": 1, "lane": 0}, {"art": "box", "name": "Asked before?", "col": 2, "lane": 0}, {"art": "question", "name": "Easy or hard?", "col": 3, "lane": 0}, {"art": "robot", "name": "Small model", "col": 4, "lane": 0}, {"art": "trophy", "name": "Big model", "col": 4, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [3, 5]], "steps": [{"at": 0, "card": "The next step", "say": "The agent wants to do the next step."}, {"at": 1, "card": "The next step", "say": "Is there something left of the money for this task? If not, stop."}, {"at": 2, "card": "The next step", "say": "Did we ask exactly this before? Then take the old answer, for free."}, {"at": 3, "card": "The next step", "say": "New? Then: is it easy or hard?"}, {"at": null, "card": "", "say": "A hard one goes to the big, expensive model.", "lit": [3, 5]}, {"at": 4, "card": "The next step", "say": "An easy one goes to the small one. Quick and cheap."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>Budgets, early exit, routing, and caching, composed into one function -- the "after" this chapter measures against Section 4's "before":</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">factscout_controlled.py</span></div>
@@ -802,6 +814,18 @@ no known gap matched</code></pre>
   </section>
 
   <p>Ready to check what stuck? Head to the interactive quiz next &mdash; every blank has a Check button, so you'll know instantly if you've got it.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2305.05176">FrugalGPT: using large models while spending less</a> <span>Chen and others, 2023</span><br>Small model first, big one only when needed.</li>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Prompt caching</a> <span>Claude documentation</span><br>Pay less for text that you send again.</li>
+    <li><a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">Timeouts, retries and backoff with jitter</a> <span>Amazon Builders&#x27; Library</span><br>Waiting and trying again, done well.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

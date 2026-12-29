@@ -134,6 +134,9 @@ How can I assist you today?</code></pre>
 
   <section id="dispatch-tools" class="subtopic">
     <h2>3. The supervisor's dispatch tool schema</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "One leader, three helpers", "stops": [{"art": "person", "name": "A trip, please", "col": 0, "lane": 0}, {"art": "star", "name": "The leader", "col": 1, "lane": 0}, {"art": "cloud", "name": "Flight", "col": 2, "lane": 0}, {"art": "house", "name": "Hotel", "col": 2, "lane": 1}, {"art": "mountain", "name": "A tour", "col": 2, "lane": 2}, {"art": "page", "name": "The plan", "col": 3, "lane": 0}], "links": [[0, 1], [1, 2], [1, 3], [1, 4], [2, 5], [3, 5], [4, 5]], "steps": [{"at": 0, "card": "3 days in Goa", "say": "Somebody wants three days in Goa."}, {"at": 1, "card": "3 days in Goa", "say": "The leader books nothing itself. It cuts the job in parts."}, {"at": null, "card": "", "say": "One helper for the flight, one for the hotel, one for the tour.", "lit": [2, 3, 4]}, {"at": null, "card": "", "say": "All three work at the same time, because none needs the others.", "lit": [2, 3, 4]}, {"at": 3, "card": "A hotel", "say": "Here is one of them: the hotel."}, {"at": 5, "card": "Flight + hotel + tour", "say": "The leader puts the three together. One plan."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>TripScout's own tool surface is dispatch-only -- it never calls a flight, hotel, or activity API directly:</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">dispatch_tools.py</span></div>
@@ -480,6 +483,9 @@ the SAME step/cost under flightscout's looser budget: True</code></pre>
 
   <section id="isolation" class="subtopic">
     <h2>11. Failure isolation: one worker's crash must not crash the supervisor</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "One of three helpers fails. What does the leader do?", "options": ["Stops everything", "Keeps the other two, and says what is missing"], "right": 1, "yes": "Yes. Two thirds of a plan are better than nothing.", "no": "The other two did good work!"}</script></div>
+<!-- /moving pictures -->
     <p>A worker can raise an exception -- a malformed dispatch, a missing argument, a downstream API timeout. Without isolation, one worker's crash takes down the entire multi-agent run:</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">failure_isolation.py</span></div>
@@ -524,6 +530,9 @@ supervisor still produced 1 of 2 results despite one worker crashing</code></pre
 
   <section id="verification" class="subtopic">
     <h2>12. Failure mode 2: a plausible-but-wrong worker result the supervisor can't see without checking</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "A helper says very surely: \"Hotel booked for May.\" You wanted June. Who notices?", "options": ["The helper", "Only somebody who checks"], "right": 1, "yes": "Yes. The leader has to compare it with the wish.", "no": "It is quite sure of itself."}</script></div>
+<!-- /moving pictures -->
     <p>The most dangerous multi-agent failure isn't a crash -- it's a worker that returns a well-formed, confident-looking result that is simply wrong. A genuine bug, planted the same honest way Chapter 1's Cedar Hollow bug was, then caught:</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">plausible_but_wrong.py</span></div>
@@ -562,6 +571,9 @@ print("verification (catches the plausible-but-wrong result):", verification)</c
 
   <section id="redundant" class="subtopic">
     <h2>13. Failure mode 3: redundant dispatch multiplies cost worker-by-worker</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "You are not sure if your order went out. What do you do before you order again?", "options": ["Look if it arrived", "Order again"], "right": 0, "yes": "Yes. Otherwise there are two.", "no": "And if the first one did arrive?"}</script></div>
+<!-- /moving pictures -->
     <p>Section 5's retry logic, applied naively, creates a NEW cost problem: retrying on "missing tool call" without checking whether the first attempt already actually succeeded can double-dispatch the same sub-task.</p>
     <div class="code-window">
       <div class="code-window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">naive_redundant_dispatch.py</span></div>
@@ -793,6 +805,18 @@ no known gap matched</code></pre>
   </section>
 
   <p>Ready to check what stuck? Head to the interactive quiz next &mdash; every blank has a Check button, so you'll know instantly if you've got it.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://www.anthropic.com/engineering/multi-agent-research-system">How we built our multi-agent research system</a> <span>Anthropic</span><br>A leader and helpers, in a real product.</li>
+    <li><a href="https://arxiv.org/abs/2308.08155">AutoGen: applications with several agents that talk</a> <span>Wu and others, 2023</span><br>A well-known way to connect several agents.</li>
+    <li><a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a> <span>Cemri and others, 2025</span><br>Where groups of agents go wrong.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

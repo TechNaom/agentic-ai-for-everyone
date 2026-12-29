@@ -1,0 +1,170 @@
+{
+ "page": "chapters/chapter-13-capstone-designing-and-defending-an-autonomous-agent-system/lesson.html",
+ "after": {
+  "from-adr-to-code": [
+   {
+    "pick": {
+     "q": "A builder shows you a beautiful drawing of a bridge. Do you drive over it?",
+     "options": [
+      "Yes",
+      "First I want to see it hold"
+     ],
+     "right": 1,
+     "yes": "Yes. That is why every part is tried out here.",
+     "no": "On paper?"
+    }
+   }
+  ],
+  "instrumenting": [
+   {
+    "flow": {
+     "title": "The market, all in one picture",
+     "stops": [
+      {
+       "art": "person",
+       "name": "A buyer",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "star",
+       "name": "Who is right for it?",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "Helps to buy",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "Sends the goods",
+       "col": 2,
+       "lane": 1
+      },
+      {
+       "art": "robot",
+       "name": "Solves trouble",
+       "col": 2,
+       "lane": 2
+      },
+      {
+       "art": "lock",
+       "name": "The gate",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "book",
+       "name": "The diary",
+       "col": 4,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Money back, please",
+       "say": "A buyer wants the money back."
+      },
+      {
+       "at": 1,
+       "card": "Money back, please",
+       "say": "First: who is the right one for this?"
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "Three agents, because these are three quite different jobs.",
+       "lit": [
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "at": 4,
+       "card": "Money back, please",
+       "say": "This is a case for the one who solves trouble."
+      },
+      {
+       "at": 5,
+       "card": "Give back 800",
+       "say": "It wants to give back 800. A person has to say yes."
+      },
+      {
+       "at": 6,
+       "card": "Yes, 800, 10:14",
+       "say": "And the diary keeps what happened."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "peer-impl": [
+   {
+    "pick": {
+     "q": "Only one vase is left. Two buyers click at the same moment. What must not happen?",
+     "options": [
+      "Both get a yes",
+      "One gets a no"
+     ],
+     "right": 0,
+     "yes": "Yes. First take the key, then sell.",
+     "no": "That one is sad, but it is honest."
+    }
+   }
+  ],
+  "self-check": [
+   {
+    "pick": {
+     "q": "You say: \"My agent never sends money twice.\" What does a good examiner answer?",
+     "options": [
+      "\"Show me.\"",
+      "\"Very nice.\""
+     ],
+     "right": 0,
+     "yes": "Yes. And you start the test.",
+     "no": "Would you give your money to it, only because of that sentence?"
+    }
+   }
+  ]
+ }
+}
