@@ -151,20 +151,20 @@
       {
        "art": "clock",
        "name": "Too slow",
-       "col": 2,
-       "lane": 0
+       "col": 1,
+       "lane": 1
       },
       {
        "art": "page",
        "name": "Not readable",
        "col": 2,
-       "lane": 1
+       "lane": 0
       },
       {
        "art": "star",
        "name": "Looks right",
        "col": 2,
-       "lane": 2
+       "lane": 1
       }
      ],
      "links": [
